@@ -570,6 +570,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mid-cta strong { color: var(--lime); font-weight: 900; }
 @media (max-width: 900px) { .loop-foot { grid-template-columns: 1fr; } .mid-cta .btn { width: 100%; } }
 
+/* Botão flutuante do WhatsApp (desktop; no celular fica na barra fixa) */
+.wa-float {
+  position: fixed; z-index: 60; right: 24px; bottom: 24px;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 16px;
+  border-radius: 999px; background: var(--lime); color: var(--graphite);
+  font-weight: 700; font-size: .95rem; letter-spacing: -.01em;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.wa-float svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,.45); }
+.wa-float:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+@media (max-width: 900px) { .wa-float { display: none; } }
+
 .sticky-cta { display: none; }
 @media (max-width: 900px) {
   .sticky-cta {

@@ -7,7 +7,7 @@ const CONFIG = {
   // Endpoint do formulário (ex.: Formspree "https://formspree.io/f/xxxx").
   // Vazio = o formulário abre o WhatsApp com a mensagem preenchida.
   formEndpoint: "",
-  whatsapp: "5531983242590",               // DDI + DDD + número, só dígitos
+  whatsapp: "5531991314794",               // DDI + DDD + número, só dígitos
   whatsappMsg: "Olá! Quero agendar uma call com o time da NativeLab.",
   instagram: "https://www.instagram.com/nativelab.br/",
 
