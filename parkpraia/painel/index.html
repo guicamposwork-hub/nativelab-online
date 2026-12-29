@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Equipe | Park Praia</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3157">
+<link rel="icon" href="/parkpraia/img/emblema.svg" type="image/svg+xml">
+<link rel="preload" href="/parkpraia/fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/parkpraia/css/base.css">
+<link rel="stylesheet" href="/parkpraia/css/painel.css">
+<script type="module" src="/parkpraia/js/painel.js"></script>
+</head>
+<body>
+<header class="topo">
+  <a href="/parkpraia/painel/" aria-label="Park Praia, sistema da equipe"><img src="/parkpraia/img/logo.svg" alt="Park Praia" width="2102" height="518"></a>
+  <nav id="abas" class="abas" aria-label="Sistema" hidden>
+    <a href="#hoje">Hoje</a>
+    <a href="#reservas">Reservas</a>
+    <a href="#ocupacao">Ocupação</a>
+    <a href="#ajustes" data-gerente>Ajustes</a>
+  </nav>
+  <div id="quem" hidden><span></span><button class="texto" id="sair">Sair</button></div>
+</header>
+<div class="aviso-exemplo"><p>Demonstração: hóspedes, preços e vagas são inventados. O que você mudar fica só nesta aba e some quando ela for fechada. Não digite dados de hóspedes reais.</p></div>
+
+<main>
+<form id="entrar" hidden>
+  <h1>Sistema da equipe</h1>
+  <label class="campo"><span>Entrar como</span><select name="login"><option value="gerente">Gerente (vê tudo)</option><option value="recepcao">Recepção</option></select></label>
+  <p class="nota">Aqui não precisa de senha. Na versão final, cada pessoa tem a sua.</p>
+  <p class="erro" role="alert" hidden></p>
+  <button class="botao">Abrir demonstração</button>
+</form>
+
+<p id="sem-rede" class="faixa" role="status" hidden></p>
+
+<section id="aba-hoje" class="aba" hidden>
+  <div class="dia-topo">
+    <button class="seta" id="dia-ant" aria-label="Dia anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <h1 id="dia-nome"></h1>
+    <button class="seta" id="dia-prox" aria-label="Próximo dia"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="botao claro menor" id="dia-hoje">Voltar para hoje</button>
+    <button class="botao claro menor" id="imprimir">Imprimir lista</button>
+  </div>
+  <label class="campo busca-dia"><span>Achar hóspede</span><input id="filtro-dia" type="search" placeholder="Nome, código ou telefone" autocomplete="off"></label>
+  <div id="atencao"></div>
+  <div id="listas"></div>
+</section>
+
+<section id="aba-reservas" class="aba" hidden>
+  <div class="linha-topo"><h1>Reservas</h1><button class="botao" id="nova">Nova reserva</button></div>
+  <label class="campo"><span>Buscar</span><input id="filtro" type="search" placeholder="Nome, código ou telefone" autocomplete="off"></label>
+  <div id="lista"></div>
+</section>
+
+<section id="aba-ocupacao" class="aba" hidden>
+  <h1>Próximas quatro semanas</h1>
+  <p>Vagas livres por noite. Toque no dia para ver quem vem.</p>
+  <div id="ocupacao-semanas"></div>
+  <form id="bloquear" class="caixa" data-gerente>
+    <h2>Bloquear vagas</h2>
+    <p>Para chalé em reforma, evento ou barraca de mensalista. A vaga sai do site na hora.</p>
+    <div class="grade">
+      <label class="campo"><span>Tipo</span><select name="tipo"><option value="chale">Chalé</option><option value="camping">Camping</option></select></label>
+      <label class="campo"><span>Quantas vagas</span><input type="number" name="unidades" min="1" value="1" required></label>
+      <label class="campo"><span>Primeira noite</span><input type="date" name="inicio" required></label>
+      <label class="campo"><span>Última noite</span><input type="date" name="fim" required></label>
+      <label class="campo larga"><span>Motivo</span><input name="motivo" maxlength="120"></label>
+    </div>
+    <p class="erro" role="alert" hidden></p>
+    <button class="botao">Bloquear</button>
+    <ul id="bloqueios" class="linhas"></ul>
+  </form>
+</section>
+
+<section id="aba-ajustes" class="aba" hidden>
+  <h1>Ajustes</h1>
+  <form id="config" class="caixa">
+    <h2>Preços e regras</h2>
+    <div class="duas">
+      <fieldset data-tipo="chale"><legend>Chalé</legend></fieldset>
+      <fieldset data-tipo="camping"><legend>Camping</legend></fieldset>
+    </div>
+    <label class="campo"><span>Regra de cancelamento</span><textarea name="cancelamento" rows="2" maxlength="400"></textarea></label>
+    <label class="marcar"><input type="checkbox" name="exemplo"> Mostrar no site o aviso de versão de teste</label>
+    <p class="erro" role="alert" hidden></p>
+    <button class="botao">Salvar preços e regras</button>
+  </form>
+  <form id="equipe" class="caixa" autocomplete="off">
+    <h2>Equipe</h2>
+    <p>Cada pessoa entra com o próprio login. Assim dá para saber quem fez cada check-in.</p>
+    <ul id="pessoas" class="linhas"></ul>
+    <div class="grade">
+      <label class="campo"><span>Nome</span><input name="nome" required></label>
+      <label class="campo"><span>Acesso</span><select name="papel"><option value="recepcao">Recepção</option><option value="gerente">Gerente</option></select></label>
+      <label class="campo"><span>Login</span><input name="login" autocapitalize="none" autocomplete="off" required></label>
+    </div>
+    <p class="nota">Recepção faz check-in, check-out e reservas. Só o gerente cancela, bloqueia vagas e muda preços.</p>
+    <p class="erro" role="alert" hidden></p>
+    <button class="botao">Adicionar pessoa</button>
+  </form>
+</section>
+</main>
+
+<dialog id="janela" aria-labelledby="janela-titulo"><div id="janela-corpo"></div></dialog>
+<div id="recado" role="status"><span></span><button hidden>Desfazer</button></div>
+</body>
+</html>
