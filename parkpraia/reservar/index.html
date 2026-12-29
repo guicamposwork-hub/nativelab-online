@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Reservar chalé ou camping | Park Praia</title>
+<meta name="description" content="Veja as noites livres no Park Praia e reserve chalé ou camping com pagamento online.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3157">
+<link rel="icon" href="/parkpraia/img/emblema.svg" type="image/svg+xml">
+<link rel="preload" href="/parkpraia/fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/parkpraia/css/base.css">
+<link rel="stylesheet" href="/parkpraia/css/reserva.css">
+<script type="module" src="/parkpraia/js/reservar.js"></script>
+</head>
+<body>
+<a class="pular" href="#form">Ir para a reserva</a>
+<header class="topo">
+  <a href="/parkpraia/" aria-label="Park Praia, início"><img src="/parkpraia/img/logo.svg" alt="Park Praia" width="2102" height="518"></a>
+  <a class="ajuda" data-whatsapp href="https://wa.me/message/LL4OHRKIOILDN1">Ajuda no WhatsApp</a>
+</header>
+<div class="aviso-exemplo"><p>Prévia para aprovação: preços, vagas, horários e regras são exemplos. Nenhuma reserva é feita e nada é cobrado.</p></div>
+<main>
+<form id="form" class="reserva" novalidate>
+  <div class="passos">
+    <h1>Sua reserva</h1>
+
+    <section aria-labelledby="t-tipo">
+      <h2 id="t-tipo">Onde dormir</h2>
+      <fieldset class="tipos">
+        <legend class="so-leitor">Chalé ou camping</legend>
+        <label class="tipo tipo-chale">
+          <input type="radio" name="tipo" value="chale" checked>
+          <svg viewBox="-14 -12 350 206" aria-hidden="true"><g stroke="#1f3157" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path fill="#d9506d" d="M100 6H232L324 184H190Z"/><path fill="none" stroke-width="5" d="M140 10 230 182M180 10 270 182"/><path fill="#ffd257" d="M100 6 190 184H10Z"/><path fill="#35507f" d="M80 184V104h40v80Z"/><path fill="none" stroke-width="27" d="M2 186 100 2 198 186"/></g><path fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" d="M2 186 100 2 198 186"/></svg>
+          <b>Chalé</b><span data-preco="chale"></span>
+        </label>
+        <label class="tipo tipo-camping">
+          <input type="radio" name="tipo" value="camping">
+          <svg viewBox="-8 -8 236 150" aria-hidden="true"><g stroke="#0b1429" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path fill="#f4b11f" d="M4 134C20 54 66 6 110 6s90 48 106 128Z"/><path fill="#ffd257" d="M110 34C92 62 80 96 76 134h68c-4-38-16-72-34-100Z"/><path fill="none" stroke-width="5" d="M110 6C74 40 48 84 40 134M110 6c36 34 62 78 70 128"/></g></svg>
+          <b>Camping</b><span data-preco="camping"></span>
+        </label>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="t-datas" data-campo="datas">
+      <div class="cal-topo">
+        <h2 id="t-datas">Datas</h2>
+        <div>
+          <button type="button" class="seta" id="mes-ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" class="seta" id="mes-prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <p id="dica" aria-live="polite">Toque no dia da chegada.</p>
+      <p class="erro" id="erro-datas" role="alert" hidden></p>
+      <div id="calendario"></div>
+    </section>
+
+    <section aria-labelledby="t-hora" data-campo="hora">
+      <h2 id="t-hora">Horário de chegada</h2>
+      <p class="erro" id="erro-hora" role="alert" hidden></p>
+      <fieldset id="horas"><legend class="so-leitor">Horário</legend></fieldset>
+    </section>
+
+    <section aria-labelledby="t-quem">
+      <h2 id="t-quem">Quem vem</h2>
+      <div class="dupla">
+        <label class="campo"><span id="rot-unidades">Chalés</span><select name="unidades"></select></label>
+        <label class="campo"><span>Pessoas</span><select name="pessoas" aria-describedby="limite"></select></label>
+      </div>
+      <p id="limite" class="nota"></p>
+    </section>
+
+    <section aria-labelledby="t-contato">
+      <h2 id="t-contato">Seus dados</h2>
+      <div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome"><p class="erro" id="erro-nome" hidden></p></div>
+      <div class="dupla">
+        <div class="campo"><label for="telefone">WhatsApp com DDD</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(31) 90000-0000" aria-describedby="erro-telefone"><p class="erro" id="erro-telefone" hidden></p></div>
+        <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="erro-email"><p class="erro" id="erro-email" hidden></p></div>
+      </div>
+      <p class="nota">Usamos estes dados só para a sua reserva.</p>
+    </section>
+  </div>
+
+  <aside class="resumo" aria-label="Resumo da reserva">
+    <h2>Resumo</h2>
+    <dl id="resumo"></dl>
+    <div class="total"><span>Total</span><b id="total" class="num" aria-live="polite">Escolha as datas</b></div>
+    <p class="erro" id="erro-geral" role="alert" hidden></p>
+    <button class="botao" id="pagar">Ir para o pagamento</button>
+    <p class="nota" id="regra"></p>
+  </aside>
+</form>
+</main>
+</body>
+</html>

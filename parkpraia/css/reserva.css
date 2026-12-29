@@ -1,0 +1,88 @@
+.ajuda { font-weight: 600; padding: 0.6rem 0; }
+.reserva { display: grid; grid-template-columns: minmax(0, 60rem) 24rem; justify-content: space-between; gap: clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 5vw, 4rem) var(--lado) 6rem; align-items: start; }
+.reserva h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+.reserva h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+.passos, .passos > section { display: grid; gap: 1.1rem; min-width: 0; }
+.passos { gap: 3.25rem; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.nota { font-size: 1rem; color: var(--texto-2); line-height: 1.4; }
+
+.tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tipo { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: end; padding: 1.1rem 1.25rem; border: var(--traco) solid var(--marinho); border-radius: 18px; cursor: pointer; overflow: hidden; transition: transform 160ms var(--ease-out); }
+.tipo:active { transform: scale(0.985); }
+.tipo svg { grid-column: 1 / -1; height: 7rem; width: auto; margin-bottom: 0.9rem; }
+.tipo b { font-size: 1.5rem; line-height: 1.1; }
+.tipo span { grid-column: 1 / -1; font-size: 1rem; }
+.tipo input { appearance: none; position: absolute; top: 1rem; right: 1rem; width: 1.75rem; height: 1.75rem; margin: 0; border: 3px solid var(--marinho); border-radius: 50%; background: #fff; }
+.tipo input:checked { background: radial-gradient(circle, var(--marinho) 45%, #fff 50%); }
+.tipo:has(:focus-visible) { outline: 3px solid var(--marinho); outline-offset: 3px; }
+.tipo-chale:has(:checked) { background: var(--telhado); }
+.tipo-camping:has(:checked) { background: #17264a; color: #fff; }
+
+.cal-topo { display: flex; justify-content: space-between; align-items: center; }
+.cal-topo div { display: flex; gap: 0.5rem; }
+.seta { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; background: #fff; border: 2px solid var(--marinho); border-radius: 11px; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.seta:active { transform: scale(0.94); }
+.seta:disabled { opacity: 0.3; cursor: default; }
+.seta path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#calendario { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; min-height: 24rem; align-items: start; }
+.mes h3 { font-size: 1.25rem; padding-bottom: 0.6rem; }
+.mes h3::first-letter { text-transform: uppercase; }
+.semana, .dias { display: grid; grid-template-columns: repeat(7, 1fr); }
+.semana span { text-align: center; font-size: 0.9375rem; color: var(--texto-2); padding-bottom: 0.3rem; }
+.dias { row-gap: 4px; }
+.dia { min-width: 0; height: 3.4rem; padding: 0; display: grid; align-content: center; justify-items: center; line-height: 1.1; background: none; border: 0; border-radius: 10px; font-weight: 700; font-size: 1.0625rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.dia small { font-weight: 500; font-size: 0.8125rem; color: var(--texto-2); }
+.dia[aria-disabled='true'] { font-weight: 400; color: #8b96ab; cursor: default; }
+.dia[aria-disabled='true'] small { color: inherit; }
+.dia.lotado { text-decoration: line-through; }
+.dia.meio { background: var(--ceu); border-radius: 0; }
+.dia.ponta { background: var(--sol); }
+.dia.ponta small { color: inherit; }
+.dia.inicio:not(.so) { border-radius: 10px 0 0 10px; }
+.dia.fim { border-radius: 0 10px 10px 0; }
+@media (hover: hover) and (pointer: fine) { .dia:not([aria-disabled='true'], .ponta):hover { background: var(--ceu); } }
+
+#horas { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+#horas label { position: relative; min-width: 5.5rem; min-height: 3rem; display: grid; place-items: center; border: 2px solid var(--marinho); border-radius: 11px; font-weight: 700; cursor: pointer; }
+#horas input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+#horas label:has(:checked) { background: var(--sol); }
+#horas label:has(:focus-visible) { outline: 3px solid var(--marinho); outline-offset: 3px; }
+
+.resumo { position: sticky; top: 6.25rem; display: grid; gap: 1.1rem; border: var(--traco) solid var(--marinho); border-radius: 20px; padding: 1.5rem; }
+.resumo dl { display: grid; gap: 0.7rem; }
+.resumo dl div { display: flex; justify-content: space-between; gap: 1rem; }
+.resumo dt { color: var(--texto-2); }
+.resumo dd { font-weight: 600; text-align: right; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1rem; border-top: 3px dashed var(--marinho); }
+.total b { font-size: 1.25rem; line-height: 1.1; text-align: right; }
+.total b.valor { font-size: 2.1rem; letter-spacing: -0.02em; }
+
+.pagina-reserva { background: var(--ceu); }
+.situacao { max-width: 46rem; margin: auto; padding: clamp(2.5rem, 7vw, 5rem) var(--lado) 6rem; display: grid; gap: 1.5rem; }
+.situacao h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.bilhete { background: #fff; border: var(--traco) solid var(--marinho); border-radius: 22px; padding: clamp(1.25rem, 4vw, 2.25rem); display: grid; gap: 1.5rem; }
+.bilhete header { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.4rem; border-bottom: 3px dashed var(--marinho); }
+.bilhete header img { width: 4.25rem; height: auto; }
+.bilhete header b { font-size: clamp(1.75rem, 6vw, 3rem); line-height: 1; letter-spacing: -0.01em; }
+.bilhete header span { display: block; color: var(--texto-2); }
+.bilhete dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.bilhete dt { color: var(--texto-2); font-size: 1rem; }
+.bilhete dd { font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+@media (max-width: 1100px) {
+  #calendario { grid-template-columns: 1fr; }
+  #calendario .mes + .mes { display: none; }
+}
+@media (max-width: 860px) {
+  .reserva { grid-template-columns: minmax(0, 1fr); }
+  .resumo { position: static; }
+}
+@media (max-width: 480px) {
+  .tipo { padding: 0.9rem; }
+  .tipo svg { height: 4.6rem; }
+  .dupla:has(#telefone) { grid-template-columns: 1fr; }
+  .topo img { height: 2rem; }
+}
+@media print { .topo, .acoes { display: none; } .pagina-reserva { background: #fff; } }
