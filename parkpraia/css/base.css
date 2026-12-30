@@ -1,6 +1,6 @@
 @font-face {
-  font-family: Gabarito;
-  src: url(/parkpraia/fontes/gabarito.woff2) format('woff2');
+  font-family: Outfit;
+  src: url(/parkpraia/fontes/outfit.woff2) format('woff2');
   font-weight: 400 900;
   font-display: swap;
 }
@@ -15,6 +15,8 @@
   --texto-2: #4a5a7d;
   --linha: #c9d6e6;
   --erro: #b3261e;
+  --fonte: Outfit;
+  --fonte-titulo: var(--fonte);
   --lado: clamp(1.25rem, 4.5vw, 4.5rem);
   --traco: 3px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -24,14 +26,15 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.4rem; }
 body {
   margin: 0; background: var(--branco); color: var(--marinho);
-  font: 400 1.125rem/1.5 Gabarito, system-ui, sans-serif;
+  font: 400 1.125rem/1.5 var(--fonte), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
-h1, h2 { font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--fonte-titulo), system-ui, sans-serif; }
+h1, h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
 h2 { font-size: clamp(2.4rem, 5.4vw, 4.75rem); }
-h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 p { max-width: 38em; text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
 img, svg { display: block; }
@@ -47,7 +50,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .botao {
   display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.6rem 1.75rem;
   background: var(--sol); color: var(--marinho); border: var(--traco) solid var(--marinho); border-radius: 14px;
-  font-weight: 700; font-size: 1.125rem; line-height: 1.1; text-align: center; text-decoration: none; cursor: pointer;
+  font-weight: 600; font-size: 1.125rem; line-height: 1.1; text-align: center; text-decoration: none; cursor: pointer;
   transition: transform 160ms var(--ease-out), background-color 160ms ease;
 }
 .botao:active { transform: scale(0.97); }

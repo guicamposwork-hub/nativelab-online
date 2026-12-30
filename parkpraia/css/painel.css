@@ -1,7 +1,7 @@
 body { padding-bottom: env(safe-area-inset-bottom); }
 main { padding: 1.75rem var(--lado) 7rem; max-width: 84rem; }
 main h1 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); letter-spacing: -0.02em; line-height: 1.05; }
-main h2, dialog h2 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+main h2, dialog h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
 .nota { font-size: 1rem; color: var(--texto-2); }
 .texto { background: none; border: 0; padding: 0.4rem 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; text-align: left; }
 .topo > a:first-child { margin-right: 0; }
@@ -66,6 +66,45 @@ main h2, dialog h2 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.0
 .marcar input { width: 1.4rem; height: 1.4rem; accent-color: var(--marinho); }
 .linhas li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--linha); }
 
+#mes-nome::first-letter { text-transform: uppercase; }
+#numeros { display: grid; gap: clamp(2rem, 4vw, 3.25rem); --cor-chale: #cf4767; --cor-camping: #2b78b5; }
+.numeros-topo { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; border-block: 2px solid var(--marinho); }
+.numero { padding: 1.1rem 1.25rem 1.2rem; display: grid; gap: 0.2rem; align-content: start; }
+.numero + .numero { border-left: 1px solid var(--linha); }
+.numero:first-child { padding-left: 0; }
+.numero > p:first-child { font-weight: 600; }
+.numero b { font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+.numeros-noites { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+.noites { min-width: 0; }
+.noites figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; }
+.noites > .nota { padding-bottom: 1.2rem; }
+.noites figcaption b { font-size: 1.375rem; }
+.quadro { position: relative; height: 11rem; margin-left: 3rem; background: linear-gradient(var(--linha), var(--linha)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--linha), var(--linha)) 0 50% / 100% 1px no-repeat; border-bottom: 1px solid var(--texto-2); }
+.eixo { position: absolute; right: calc(100% + 0.6rem); inset-block: -0.65rem; display: flex; flex-direction: column; justify-content: space-between; text-align: right; font-size: 0.9375rem; line-height: 1.3rem; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.barras { position: absolute; inset: 0; display: flex; touch-action: pan-y; }
+.barras span { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-inline: 1px; }
+.barras i { width: 100%; max-width: 24px; border-radius: 4px 4px 0 0; }
+.barras .alvo { background: var(--ceu); }
+.chale i, i.chale { background: var(--cor-chale); }
+.camping i, i.camping { background: var(--cor-camping); }
+.eixo-dias { display: flex; margin-left: 3rem; padding-top: 0.35rem; font-size: 0.9375rem; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.eixo-dias span { flex: 1; display: flex; justify-content: center; width: 0; }
+.dica { position: absolute; bottom: calc(100% + 0.4rem); transform: translateX(-50%); width: max-content; background: var(--marinho); color: #fff; border-radius: 8px; padding: 0.25rem 0.7rem; font-size: 1rem; font-weight: 600; pointer-events: none; z-index: 2; }
+.comparar dl { display: grid; gap: 0.9rem; padding-top: 1.1rem; }
+.comparar dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; }
+.comparar dt { font-weight: 600; line-height: 1.2; }
+.comparar small { display: block; font-weight: 400; font-size: 1rem; color: var(--texto-2); }
+.comparar dd { display: grid; grid-template-columns: 1fr 6.5rem; gap: 0.75rem; align-items: center; }
+.comparar dd span { border-left: 1px solid var(--texto-2); padding-block: 0.3rem; }
+.comparar dd i { display: block; height: 20px; border-radius: 0 4px 4px 0; }
+.comparar dd i:not(.chale, .camping) { background: var(--marinho); }
+.comparar dd b { text-align: right; }
+#numeros summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; }
+#numeros table { border-collapse: collapse; width: min(100%, 34rem); font-variant-numeric: tabular-nums; }
+#numeros :is(th, td) { text-align: right; padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--linha); font-weight: 500; }
+#numeros :is(th:first-child) { text-align: left; padding-left: 0; }
+#numeros thead th { font-weight: 700; }
+
 dialog { width: min(36rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; color: inherit; border: var(--traco) solid var(--marinho); border-radius: 22px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), overlay 200ms allow-discrete, display 200ms allow-discrete; }
 dialog[open] { opacity: 1; transform: none; }
 @starting-style { dialog[open] { opacity: 0; transform: translateY(16px); } }
@@ -105,7 +144,15 @@ dialog::backdrop { background: rgb(14 25 50 / 0.55); }
   .topo .abas a { flex: 1; text-align: center; padding: 0.7rem 0.2rem; font-size: 1rem; }
   #recado { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
 }
+@media (max-width: 1000px) { .numeros-noites { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
+  .numeros-topo { grid-template-columns: 1fr 1fr; }
+  .numero:first-child, .numero + .numero { padding: 0.9rem 0.75rem 0.9rem 0; border: 0; }
+  .numero:nth-child(even):nth-child(n) { padding-left: 0.75rem; border-left: 1px solid var(--linha); }
+  .numero:nth-child(n + 3):nth-child(n) { border-top: 1px solid var(--linha); }
+  .numero b { font-size: 1.75rem; }
+  .comparar dl div { grid-template-columns: 6.2rem 1fr; }
+  .comparar dd { grid-template-columns: 1fr 5.4rem; }
   .item { grid-template-columns: 4.4rem minmax(0, 1fr); padding-inline: 0.25rem; }
   .item .botao { grid-column: 1 / -1; width: 100%; margin-top: 0.5rem; }
   .duas { grid-template-columns: 1fr; }
@@ -118,6 +165,7 @@ dialog::backdrop { background: rgb(14 25 50 / 0.55); }
   .noite { grid-template-columns: 1fr 1fr 1fr; align-items: center; }
   .noite span { margin: 0; }
 }
+@media (max-width: 480px) { .topo .abas a { font-size: 0.9375rem; } }
 @media (prefers-reduced-motion: reduce) { dialog, #recado { transition: none; } }
 @media print {
   .topo, .busca-dia, .seta, .dia-topo .botao, .item .botao, #recado, #atencao, .faixa { display: none !important; }

@@ -1,9 +1,11 @@
 // Demonstração do sistema da equipe, sem servidor e com hóspedes inventados.
 // Segue as regras de servidor/reservas.js. Tudo fica só nesta aba do navegador e some ao fechar.
+import { mesValido, numerosDoMes } from './numeros.js';
+import { extras } from './exemplos.js';
 const PADRAO = {"exemplo":true,"retencaoMin":30,"antecedenciaDias":365,"maxNoites":30,"whatsapp":"https://wa.me/message/LL4OHRKIOILDN1","cancelamento":"Cancele em até 7 dias depois de reservar, antes da chegada, e receba todo o valor de volta.","tipos":{"chale":{"nome":"Chalé","capacidade":10,"pessoasPorUnidade":3,"maxUnidades":3,"cobranca":"unidade","semana":23700,"fimDeSemana":28000,"chegadas":["14:00","15:00","16:00","17:00","18:00"],"saida":"12:00"},"camping":{"nome":"Camping","capacidade":300,"pessoasPorUnidade":4,"maxUnidades":10,"cobranca":"pessoa","semana":4000,"fimDeSemana":5000,"chegadas":["09:00","11:00","13:00","15:00","17:00"],"saida":"12:00"}}};
 const CHAVE = 'park-praia-demo-equipe';
 const PERFIS = { gerente: { nome: 'Gerente', papel: 'gerente' }, recepcao: { nome: 'Recepção', papel: 'recepcao' } };
-const SO_GERENTE = ['config', 'cancelar', 'bloquear', 'desbloquear', 'aprovar', 'equipe', 'equipe-remover'];
+const SO_GERENTE = ['config', 'cancelar', 'bloquear', 'desbloquear', 'aprovar', 'equipe', 'equipe-remover', 'numeros'];
 const hojeBR = (ms = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(ms);
 const somar = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().slice(0, 10);
 const dataBR = (d) => d.split('-').reverse().slice(0, 2).join('/');
@@ -45,6 +47,14 @@ function inicial(login) {
       e.historico.push({ codigo: r.codigo, quando: r.checkin_em, quem: 'Recepção', texto: `Fez o check-in${tipo === 'chale' ? `: chalé ${lugar}` : ''}` });
     }
   });
+  for (const x of extras(hoje)) {
+    const passou = x.de < 0;
+    const r = { codigo: novoCodigo(), tipo: x.tipo, chegada: somar(hoje, x.de), saida: somar(hoje, x.ate), hora: '15:00', unidades: x.unidades, pessoas: x.pessoas, nome: x.nome,
+      telefone: '31900000099', status: 'paga', origem: x.origem, forma: x.forma, obs: '', lugar: passou ? '1' : '', presentes: passou ? x.pessoas : null,
+      checkin_em: passou ? Date.now() + x.de * 86400000 : null, checkout_em: passou ? Date.now() + x.ate * 86400000 : null, saida_real: null };
+    r.total = conta(r).total;
+    e.reservas.push(r);
+  }
   return e;
 }
 
@@ -182,11 +192,16 @@ export async function api(caminho, corpo) {
   if (!eu) throw falha('Escolha como quer entrar.', 401);
   if (rota === 'historico') return e.historico.filter((h) => h.codigo === q.get('c')).reverse();
   const hoje = hojeBR();
+  if (rota === 'numeros') {
+    if (eu.papel !== 'gerente') throw falha('Só o gerente pode fazer isso.', 403);
+    if (!mesValido(q.get('mes'))) throw falha('Mês inválido.');
+    return numerosDoMes({ mes: q.get('mes'), hoje, config: e.config, reservas: e.reservas, bloqueios: e.bloqueios });
+  }
   if (!rota) {
     const ate = somar(hoje, 28);
     salvar();
     return structuredClone({ hoje, eu, config: e.config, bloqueios: e.bloqueios, equipe: eu.papel === 'gerente' ? e.equipe : [],
-      reservas: [...e.reservas].sort((a, b) => a.chegada.localeCompare(b.chegada) || a.hora.localeCompare(b.hora)),
+      reservas: e.reservas.filter((r) => r.saida >= hoje || r.status === 'revisar' || (r.checkin_em && !r.checkout_em)).sort((a, b) => a.chegada.localeCompare(b.chegada) || a.hora.localeCompare(b.hora)),
       ocupacao: { chale: vagas('chale', hoje, ate), camping: vagas('camping', hoje, ate) } });
   }
   if (!acoes[rota]) throw falha('Não faz parte da demonstração.', 404);

@@ -1,7 +1,7 @@
 .ajuda { font-weight: 600; padding: 0.6rem 0; }
 .reserva { display: grid; grid-template-columns: minmax(0, 60rem) 24rem; justify-content: space-between; gap: clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 5vw, 4rem) var(--lado) 6rem; align-items: start; }
 .reserva h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
-.reserva h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+.reserva h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; }
 .passos, .passos > section { display: grid; gap: 1.1rem; min-width: 0; }
 .passos { gap: 3.25rem; }
 .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }

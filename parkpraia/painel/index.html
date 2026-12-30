@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1f3157">
 <link rel="icon" href="/parkpraia/img/emblema.svg" type="image/svg+xml">
-<link rel="preload" href="/parkpraia/fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/parkpraia/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/parkpraia/css/base.css">
 <link rel="stylesheet" href="/parkpraia/css/painel.css">
 <script type="module" src="/parkpraia/js/painel.js"></script>
@@ -19,6 +19,7 @@
     <a href="#hoje">Hoje</a>
     <a href="#reservas">Reservas</a>
     <a href="#ocupacao">Ocupação</a>
+    <a href="#numeros" data-gerente>Números</a>
     <a href="#ajustes" data-gerente>Ajustes</a>
   </nav>
   <div id="quem" hidden><span></span><button class="texto" id="sair">Sair</button></div>
@@ -73,6 +74,16 @@
     <button class="botao">Bloquear</button>
     <ul id="bloqueios" class="linhas"></ul>
   </form>
+</section>
+
+<section id="aba-numeros" class="aba" hidden>
+  <div class="dia-topo">
+    <button class="seta" id="mes-ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <h1 id="mes-nome"></h1>
+    <button class="seta" id="mes-prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="erro" id="numeros-erro" role="alert" hidden></p>
+  <div id="numeros"></div>
 </section>
 
 <section id="aba-ajustes" class="aba" hidden>

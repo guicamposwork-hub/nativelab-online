@@ -311,6 +311,100 @@ function abrirNova() {
   conta();
 }
 
+/* ---------- Números ---------- */
+let mesVisto = null; // null acompanha o mês atual
+const mesAtual = () => mesVisto ?? d.hoje.slice(0, 7);
+const outroMes = (m, n) => { const x = new Date(`${m}-01`); x.setUTCMonth(x.getUTCMonth() + n); return x.toISOString().slice(0, 7); };
+const porcento = (x) => `${x > 0 && x < 0.01 ? 'menos de 1' : Math.round(x * 100)}%`;
+const soMes = (m) => nomeMes(`${m}-01`).split(' ')[0];
+
+function bloco(rotulo, valor, nota) {
+  return el('div', { className: 'numero' }, el('p', {}, rotulo), el('b', {}, valor), el('p', { className: 'nota' }, nota));
+}
+
+function graficoNoites(tipo, t) {
+  const nome = tipo === 'chale' ? 'Chalé' : 'Camping';
+  const vaga = tipo === 'chale' ? ['chalé', 'chalés'] : ['barraca', 'barracas'];
+  // Eixo em unidades. Com muita vaga sobrando, o topo desce até perto do dia mais cheio, senão as barras somem.
+  const cheia = Math.max(1, ...t.dias.map((x) => x.vagas));
+  const pico = Math.max(0, ...t.dias.map((x) => x.usadas));
+  const topo = pico * 4 >= cheia ? Math.max(cheia, pico) : Math.min(cheia, [10, 20, 40, 60, 100, 200, 400, 1000, 2000].find((x) => x >= pico) ?? cheia);
+  const dica = el('p', { className: 'dica', hidden: true });
+  const barras = t.dias.map((x) => {
+    const barra = el('i');
+    barra.style.height = `${(x.usadas / topo) * 100}%`;
+    return el('span', { className: x.data === d.hoje ? 'hoje' : '' }, barra);
+  });
+  const area = el('div', { className: 'barras' }, ...barras);
+  // Vale a coluna inteira, não só a barra: noite vazia também responde.
+  const mostrar = (e) => {
+    const caixa = area.getBoundingClientRect();
+    const i = Math.min(t.dias.length - 1, Math.max(0, Math.floor(((e.clientX - caixa.left) / caixa.width) * t.dias.length)));
+    const x = t.dias[i];
+    barras.forEach((b, j) => b.classList.toggle('alvo', j === i));
+    dica.textContent = `${diaSemana.format(new Date(x.data)).replace('.', '')} ${dataCurta(x.data)}: ${plural(x.usadas, ...vaga)} de ${x.vagas}`;
+    dica.hidden = false;
+    dica.style.left = `${Math.min(Math.max(((i + 0.5) / t.dias.length) * caixa.width, 82), caixa.width - 82)}px`;
+  };
+  const sair = () => { dica.hidden = true; barras.forEach((b) => b.classList.remove('alvo')); };
+  area.addEventListener('pointermove', mostrar);
+  area.addEventListener('pointerdown', mostrar);
+  area.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') sair(); });
+  const dias = el('div', { className: 'eixo-dias', 'aria-hidden': 'true' }, ...t.dias.map((x, i) => el('span', {}, i === 0 || (i + 1) % 5 === 0 ? String(i + 1) : '')));
+  return el('figure', { className: `noites ${tipo}` },
+    el('figcaption', {}, el('h2', {}, nome), el('p', {}, el('b', {}, porcento(t.taxa)), ' das noites reservadas')),
+    el('p', { className: 'nota' }, `${vaga[1][0].toUpperCase()}${vaga[1].slice(1)} ocupad${tipo === 'chale' ? 'os' : 'as'} por noite, de ${cheia}`),
+    el('div', { className: 'quadro', role: 'img', 'aria-label': `${nome}: ${porcento(t.taxa)} das noites reservadas. Os números de cada noite estão na tabela abaixo.` },
+      el('div', { className: 'eixo', 'aria-hidden': 'true' }, el('span', {}, String(topo)), el('span', {}, topo % 2 ? '' : String(topo / 2)), el('span', {}, '0')), area, dica), dias);
+}
+
+function comparar(titulo, linhas) {
+  const maior = Math.max(1, ...linhas.map((x) => x.valor));
+  return el('section', { className: 'comparar' }, el('h2', {}, titulo), el('dl', {}, ...linhas.map((x) => {
+    const barra = el('i', { className: x.classe ?? '' });
+    barra.style.width = `${(x.valor / maior) * 100}%`;
+    return el('div', {}, el('dt', {}, x.nome, el('small', {}, plural(x.reservas, 'reserva', 'reservas'))), el('dd', {}, el('span', {}, ...(x.valor ? [barra] : [])), el('b', { className: 'num' }, reais(x.valor))));
+  })));
+}
+
+let pedidoNumeros = 0;
+async function numeros() {
+  const vez = ++pedidoNumeros;
+  const mes = mesAtual();
+  const titulo = nomeMes(`${mes}-01`);
+  $('#mes-nome').textContent = titulo;
+  let n;
+  try { n = await api(`/api/painel/numeros?mes=${mes}`); } catch (e) {
+    if (vez === pedidoNumeros) { $('#numeros-erro').textContent = e.message; $('#numeros-erro').hidden = false; }
+    return;
+  }
+  if (vez !== pedidoNumeros) return;
+  $('#numeros-erro').hidden = true;
+  const texto = JSON.stringify(n);
+  if (numeros.ultimo === texto) return;
+  numeros.ultimo = texto;
+  const antes = soMes(outroMes(mes, -1));
+  const dif = n.valor - n.anterior.valor;
+  const aberta = $('#numeros details')?.open ?? false;
+  const { chale, camping } = n.tipos;
+  $('#numeros').replaceChildren(
+    el('div', { className: 'numeros-topo' },
+      bloco('Valor das reservas', reais(n.valor), !n.anterior.valor ? `Nada em ${antes} para comparar` : dif === 0 ? `Igual a ${antes}` : `${reais(Math.abs(dif))} a ${dif > 0 ? 'mais' : 'menos'} que em ${antes}`),
+      bloco('Reservas', String(n.reservas), `${n.anterior.reservas} em ${antes}${n.canceladas ? `. ${plural(n.canceladas, 'cancelada', 'canceladas')} neste mês` : ''}`),
+      bloco('Pessoas', String(n.pessoas), `${n.anterior.pessoas} em ${antes}`),
+      bloco('Chegam nos próximos 7 dias', String(n.semana.pessoas), `pessoas, em ${plural(n.semana.reservas, 'reserva', 'reservas')}`)),
+    el('div', { className: 'numeros-noites' }, graficoNoites('chale', chale), graficoNoites('camping', camping)),
+    el('div', { className: 'numeros-noites' },
+      comparar('Chalé e camping', [{ nome: 'Chalé', classe: 'chale', ...chale }, { nome: 'Camping', classe: 'camping', ...camping }]),
+      comparar('De onde vêm as reservas', n.origens)),
+    el('details', { open: aberta }, el('summary', {}, 'Ver noite por noite em tabela'),
+      el('table', {}, el('thead', {}, el('tr', {}, ...['Noite', 'Chalés', 'Barracas'].map((x) => el('th', { scope: 'col' }, x)))),
+        el('tbody', {}, ...chale.dias.map((x, i) => el('tr', {}, el('th', { scope: 'row' }, `${diaSemana.format(new Date(x.data)).replace('.', '')} ${dataCurta(x.data)}`),
+          el('td', {}, `${x.usadas} de ${x.vagas}`), el('td', {}, `${camping.dias[i].usadas} de ${camping.dias[i].vagas}`)))))),
+    el('p', { className: 'nota' }, 'Cada reserva paga conta no mês da chegada. "Equipe" é o que foi lançado no balcão ou por telefone. As do Booking entram pelo preço do parque, sem descontar a taxa deles.'));
+}
+const mudarMes = (n) => { mesVisto = outroMes(mesAtual(), n); if (mesVisto === d.hoje.slice(0, 7)) mesVisto = null; numeros(); };
+
 /* ---------- Ajustes ---------- */
 function ajustes() {
   const c = (nome, rotulo, valor, tipo = 'text') => campo(rotulo, input(nome, String(valor), { type: tipo, required: true }));
@@ -371,6 +465,7 @@ async function carregar({ comAjustes = false } = {}) {
   if (primeira || comAjustes) ajustes();
   $$('#bloquear [type=date]').forEach((i) => { i.min = d.hoje; });
   if (primeira) navegar();
+  else if (!$('#aba-numeros').hidden) numeros();
 }
 
 async function acao(rota, corpo, ok) {
@@ -380,10 +475,11 @@ async function acao(rota, corpo, ok) {
 
 function navegar() {
   if (!d) return;
-  const abas = ['hoje', 'reservas', 'ocupacao', ...(gerente() ? ['ajustes'] : [])];
+  const abas = ['hoje', 'reservas', 'ocupacao', ...(gerente() ? ['numeros', 'ajustes'] : [])];
   const qual = abas.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'hoje';
   for (const a of $$('.aba')) a.hidden = a.id !== `aba-${qual}`;
   for (const a of $$('#abas a')) a.hash === `#${qual}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  if (qual === 'numeros') numeros();
 }
 addEventListener('hashchange', () => { navegar(); scrollTo(0, 0); });
 
@@ -415,6 +511,8 @@ enviar($('#config'), 'config', (f) => ({
 const mudarDia = (n) => { dia = somarDias(dia ?? d.hoje, n); if (dia <= d.hoje) dia = null; hoje(); };
 $('#dia-ant').addEventListener('click', () => mudarDia(-1));
 $('#dia-prox').addEventListener('click', () => mudarDia(1));
+$('#mes-ant').addEventListener('click', () => mudarMes(-1));
+$('#mes-prox').addEventListener('click', () => mudarMes(1));
 $('#dia-hoje').addEventListener('click', () => { dia = null; hoje(); });
 $('#imprimir').addEventListener('click', () => print());
 $('#filtro-dia').addEventListener('input', hoje);
