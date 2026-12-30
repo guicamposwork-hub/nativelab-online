@@ -1,66 +1,60 @@
-/* Cores da ilustração. O traço grosso e os raios vêm do emblema da marca. */
-:root {
-  --t: var(--marinho); --telha: var(--telhado); --parede: #ffd257; --porta: #35507f; --beiral: #fff;
-  --tronco: #b98a5a; --folha: #5f9a56;
-}
-.f-grama { fill: var(--grama); stroke: var(--t); }
-.lona-branca { --lona: #fff; }
-
-/* Abertura: a escolha entre chalé e camping muda a hora do dia. */
-.abertura { --c-ceu: #fff; --c-halo: var(--sol); --c-agua: var(--lagoa); --c-raio: var(--marinho); background: var(--lagoa); overflow: hidden; transition: background-color 700ms var(--ease-in-out), color 700ms var(--ease-in-out); }
-.abertura[data-hora='noite'] {
-  --c-ceu: #17264a; --c-halo: #2c467c; --c-agua: #24407a; --c-raio: #0e1932; --t: #0e1932; --porta: #ffd257;
-  --grama: #35634f; --folha: #3f7a5b; --telha: #b9546c; --parede: #c99a3a; --beiral: #cfdcef; --tronco: #7a6048;
-  background: #24407a; color: #fff;
-}
-.cena { height: clamp(210px, 39svh, 520px); }
-.cena > svg { width: 100%; height: 100%; }
-.cena :is(rect, circle, path) { transition: fill 700ms var(--ease-in-out), stroke 700ms var(--ease-in-out); }
-.f-ceu { fill: var(--c-ceu); }
-.f-halo { fill: var(--c-halo); }
-.f-agua { fill: var(--c-agua); stroke: var(--c-raio); }
-.raios, .aro { stroke: var(--c-raio); }
-.fogueira { stroke: var(--t); opacity: 0; transition: opacity 400ms ease; }
-.estrelas { stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: 0; transition: opacity 500ms ease; }
-[data-hora='noite'] :is(.estrelas, .fogueira) { opacity: 1; transition-delay: 300ms; }
-.astro { transition: transform 700ms var(--ease-in-out); }
-.sol { fill: var(--sol); }
-.lua { fill: #f4f0d8; transform: translateY(300px); }
-.lua path { fill: #d9d3b4; }
-[data-hora='noite'] .sol { transform: translateY(300px); }
-[data-hora='noite'] .lua { transform: none; }
-.sol { animation: nascer 1100ms var(--ease-out) both; }
-@keyframes nascer { from { transform: translateY(230px); } }
-.ondas { animation: onda 9s ease-in-out infinite alternate; }
-@keyframes onda { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+/* Abertura: a escolha entre chalé e camping troca a foto. A onda e o traço grosso vêm do emblema. */
+.abertura { background: var(--lagoa); overflow: hidden; }
+.cena { position: relative; height: clamp(230px, 47svh, 640px); background: var(--ceu); overflow: hidden; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; }
+.cena .foto-camping { object-position: 18% 45%; opacity: 0; transition: opacity 450ms ease; }
+[data-tipo='camping'] .foto-camping { opacity: 1; }
+.cena svg { position: absolute; inset: auto -4% -2px; width: 108%; height: clamp(34px, 6vw, 84px); overflow: visible; animation: onda 9s ease-in-out infinite alternate; }
+.cena path { fill: var(--lagoa); stroke: var(--marinho); stroke-width: 6; vector-effect: non-scaling-stroke; }
+.cena .em-pe { display: none; }
+@keyframes onda { from { transform: translateX(-1.4%); } to { transform: translateX(1.4%); } }
 
 .agua { padding: 0.75rem var(--lado) clamp(1.5rem, 4svh, 2.5rem); display: grid; gap: clamp(1.25rem, 3.4svh, 2.25rem); }
-.abertura h1 { font-size: clamp(2.6rem, min(7.4vw, 12svh), 7.5rem); line-height: 0.92; }
+.abertura h1 { font-size: clamp(2.5rem, min(6.4vw, 9.6svh), 6.75rem); line-height: 0.92; }
 .abertura h1 span { display: block; }
 .busca { display: grid; grid-template-columns: 1.25fr 1fr 1fr 0.7fr auto; gap: 0.9rem; align-items: end; background: #fff; color: var(--marinho); border: var(--traco) solid var(--marinho); border-radius: 20px; padding: 1rem; }
 .busca .escolha label { min-height: 2.6rem; }
 .busca .botao { min-height: 3.25rem; }
 
+@media (min-width: 1001px) {
+  .abertura { display: grid; grid-template-columns: 9fr 11fr; }
+  .agua { display: contents; }
+  .abertura::after { content: ''; grid-area: 1 / 1 / 2 / -1; align-self: end; height: var(--traco); background: var(--marinho); z-index: 1; }
+  .abertura h1 { grid-area: 1 / 1; align-self: center; padding: 2rem 0 2rem var(--lado); font-size: clamp(3.4rem, min(5.6vw, 11svh), 6.75rem); }
+  .cena { grid-area: 1 / 2; height: clamp(360px, calc(100svh - 18.5rem), 800px); }
+  .cena img { object-position: 40% 85%; }
+  .cena svg:not(.em-pe) { display: none; }
+  .cena .em-pe { display: block; inset: -2% auto -2% -2px; width: clamp(40px, 5vw, 90px); height: 104%; animation-name: onda-em-pe; }
+  .busca { grid-column: 1 / -1; margin: clamp(1rem, 3svh, 1.75rem) var(--lado); }
+}
+@keyframes onda-em-pe { from { transform: translateY(-1.4%); } to { transform: translateY(1.4%); } }
+
 .opcoes { display: grid; grid-template-columns: 7fr 5fr; border-top: var(--traco) solid var(--marinho); }
 .opcao { display: grid; grid-template-rows: auto 1fr; min-height: min(56rem, 100svh); overflow: hidden; }
-.opcao > div { padding: clamp(2.5rem, 6vw, 5rem) var(--lado) 1.5rem; display: grid; justify-items: start; gap: 1.25rem; }
+.opcao > div { padding: clamp(2.5rem, 6vw, 5rem) var(--lado) clamp(2rem, 4vw, 3rem); display: grid; justify-items: start; gap: 1.25rem; }
 .opcao h2 { font-size: clamp(3rem, 8vw, 7.5rem); }
 .opcao p { font-size: 1.25rem; line-height: 1.4; max-width: 27em; }
-.opcao > svg { width: 100%; height: 100%; min-height: 17rem; align-self: end; overflow: visible; }
+.opcao > img { width: 100%; height: 100%; min-height: 17rem; object-fit: cover; border-top: var(--traco) solid var(--marinho); }
+.opcao-camping > img { object-position: 25% 50%; }
 .opcao dl { display: flex; flex-wrap: wrap; gap: 0.5rem 2.25rem; min-height: 3.6rem; }
 .opcao dt { font-size: 1rem; }
 .opcao dd { font-weight: 700; font-size: 1.375rem; line-height: 1.2; }
-.opcao-chale { background: var(--telhado); --telha: #d9506d; }
-.opcao-camping { background: #17264a; color: #fff; --t: #0b1429; --porta: #ffd257; --grama: #35634f; border-left: var(--traco) solid var(--marinho); }
-.pontos { stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+.opcao-chale { background: var(--telhado); }
+.opcao-camping { background: #17264a; color: #fff; border-left: var(--traco) solid var(--marinho); }
 
 .piscina { position: relative; display: grid; align-items: end; min-height: min(56rem, 100svh); border-block: var(--traco) solid var(--marinho); overflow: hidden; }
-.piscina > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.piscina > div { position: relative; padding: clamp(3rem, 7vw, 6rem) var(--lado); display: grid; gap: 1.25rem; max-width: 52rem; }
-.piscina h2 { font-size: clamp(3rem, 7.4vw, 6.75rem); }
+.piscina > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.piscina > div { position: relative; margin: clamp(1.5rem, 4vw, 4rem) var(--lado); padding: clamp(1.5rem, 3vw, 2.75rem); display: grid; gap: 1.1rem; max-width: 38rem; background: #fff; border: var(--traco) solid var(--marinho); border-radius: 22px; }
+.piscina h2 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); }
 .piscina p { font-size: 1.25rem; font-weight: 500; max-width: 27em; }
-.boia { transform-box: fill-box; transform-origin: center; animation: boiar 14s ease-in-out infinite alternate; }
-@keyframes boiar { from { transform: translate(-14px, 10px) rotate(-10deg); } to { transform: translate(18px, -14px) rotate(16deg); } }
+
+.lagoa { background: var(--ceu); border-bottom: var(--traco) solid var(--marinho); padding: clamp(4rem, 8vw, 7rem) var(--lado); display: grid; grid-template-columns: 5fr 4fr 3fr; grid-template-rows: auto 1fr; gap: clamp(1rem, 2vw, 1.75rem); }
+.lagoa > div { grid-column: 2 / -1; padding: 0 0 clamp(1rem, 3vw, 2.5rem); display: grid; gap: 1.25rem; align-content: start; }
+.lagoa .alta { grid-row: 1 / 3; }
+.lagoa figure { border: var(--traco) solid var(--marinho); border-radius: 20px; overflow: hidden; min-height: 17rem; }
+.lagoa img { width: 100%; height: 100%; object-fit: cover; }
+.lagoa .alta img { max-height: 46rem; }
+.lagoa p { font-size: 1.25rem; }
 
 .parque { background: var(--grama); border-bottom: var(--traco) solid var(--marinho); padding: clamp(4rem, 8vw, 7rem) var(--lado); display: grid; grid-template-columns: 4fr 8fr; gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: start; }
 .nota-google { display: grid; gap: 1.1rem; justify-items: start; }
@@ -140,19 +134,24 @@
   .como li { grid-template-columns: 1fr; gap: 0.2rem; }
 }
 @media (max-width: 760px) {
-  .cena { height: clamp(170px, 27svh, 260px); }
+  .cena { height: clamp(200px, 34svh, 330px); }
+  .cena img { object-position: 34% 80%; }
   .busca { grid-template-columns: 1fr 1fr; gap: 0.7rem; padding: 0.8rem; border-radius: 17px; }
   .busca .campo { grid-row: auto; }
   .busca .botao { grid-column: 2; padding-inline: 0.5rem; }
   .campo input[type='date'] { padding-inline: 0.6rem; font-size: 1rem; }
   .opcoes, .parque, .como, .chegar, .duvidas, .fim { grid-template-columns: 1fr; }
   .opcao { min-height: 0; }
-  .opcao > svg { height: 17rem; }
+  .opcao > img { height: 19rem; }
   .opcao-camping { border-left: 0; border-top: var(--traco) solid var(--marinho); }
-  .piscina { align-items: start; min-height: 0; padding-bottom: 23rem; }
-  .piscina > svg { inset: auto 0 0; height: 23rem; }
-  .piscina { background: #8fd0ee; }
-  .piscina > div { padding-top: 3.5rem; }
+  .piscina { min-height: 0; }
+  .piscina > img { position: static; height: 19rem; border-bottom: var(--traco) solid var(--marinho); }
+  .piscina > div { margin: 0; border: 0; border-radius: 0; padding: 2.5rem var(--lado) 3.5rem; }
+  .lagoa { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .lagoa > div { grid-column: 1 / -1; order: -1; padding: 0 0 0.5rem; }
+  .lagoa .alta { grid-row: auto; grid-column: 1 / -1; height: 22rem; }
+  .lagoa figure { min-height: 0; }
+  .lagoa figure:not(.alta) { height: 12rem; }
   #fds li { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
   #fds strong { grid-column: 1 / -1; }
   .chegar { gap: 0; }
@@ -161,6 +160,5 @@
   .fim img { width: 120%; margin: -18% 0 -34% -22%; order: 2; }
   .fim > div { position: relative; padding-bottom: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .abertura, .cena :is(rect, circle, path), .astro, .estrelas, .fogueira { transition-duration: 1ms; transition-delay: 0s; }
-}
+@media (prefers-reduced-motion: reduce) { .cena .foto-camping { transition-duration: 1ms; } }
+.creditos { flex-basis: 100%; max-width: none; font-size: 1rem; color: var(--texto-2); }

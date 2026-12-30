@@ -2,20 +2,20 @@ import { $, $$, api, reais, dataCurta, mesCurto, somarDias, plural, el, avisoExe
 
 const abertura = $('.abertura');
 const busca = $('.busca');
-const trocarHora = () => { abertura.dataset.hora = busca.tipo.value === 'camping' ? 'noite' : 'dia'; };
+const trocarFoto = () => { abertura.dataset.tipo = busca.tipo.value; };
 busca.addEventListener('change', (e) => {
-  if (e.target.name === 'tipo') trocarHora();
+  if (e.target.name === 'tipo') trocarFoto();
   if (e.target.name === 'chegada' && busca.chegada.value) {
     busca.saida.min = somarDias(busca.chegada.value, 1);
     if (!busca.saida.value || busca.saida.value <= busca.chegada.value) busca.saida.value = busca.saida.min;
   }
 });
-trocarHora(); // o navegador pode devolver "Camping" marcado ao voltar
+trocarFoto(); // o navegador pode devolver "Camping" marcado ao voltar
 
-// Pausa as ondas e a boia fora da tela.
+// Pausa a onda fora da tela.
 const olho = new IntersectionObserver((xs) => xs.forEach((x) =>
-  $$('.ondas, .boia', x.target).forEach((n) => { n.style.animationPlayState = x.isIntersecting ? 'running' : 'paused'; })));
-$$('.abertura, .piscina').forEach((s) => olho.observe(s));
+  $$('.cena svg').forEach((n) => { n.style.animationPlayState = x.isIntersecting ? 'running' : 'paused'; })));
+olho.observe(abertura);
 
 const base = ['Protetor solar', 'Óculos de sol', 'Chinelo', 'Toalha', 'Roupa leve', 'Troca de roupa', 'Garrafa de água', 'Lanche'];
 const listas = { chale: base, camping: ['Barraca', 'Colchonete', 'Lanterna', 'Agasalho', ...base] };
